@@ -591,7 +591,7 @@ La accesibilidad se ha tenido en cuenta desde el diseño, sobre todo por el perf
 
 == Evaluación con WAVE
 
-Se ha evaluado el sitio con la extensión de navegador de WAVE @wave, tal y como pide el enunciado. La extensión analiza la página tal como se muestra en el navegador, de modo que revisa también el contenido que genera el JavaScript. Además de las cinco páginas, se han revisado los estados interactivos (búsqueda con resultados y sin resultados, ajustes de lectura abiertos, noticia guardada y noticia no encontrada), los tres temas de color y los dos idiomas, porque la paleta activa cambia los colores que se miden y la interfaz se ofrece en español y en inglés: 17 evaluaciones en total. La @tab-wave resume los resultados por página.
+Se ha evaluado el sitio con la extensión de navegador de WAVE @wave, tal y como pide el enunciado. La extensión analiza la página tal como se muestra en el navegador, de modo que revisa también el contenido que genera el JavaScript. Además de las cinco páginas, se han revisado seis estados interactivos (búsqueda con resultados y sin resultados, ajustes de lectura abiertos, noticia guardada, noticia no encontrada y comentarios publicados), la noticia y Explorar en los otros dos temas de color, y la noticia y Explorar en inglés, porque la paleta activa cambia los colores que se miden y la interfaz se ofrece en español y en inglés: 17 evaluaciones en total. La @tab-wave resume los resultados por página.
 
 #figure(
   table(
@@ -615,7 +615,7 @@ La @fig-wave recoge la extensión sobre la portada: sin errores, sin errores de 
 
 === El error de contraste detectado y corregido
 
-En la primera pasada, WAVE detectó un error de contraste en el interruptor de idioma («Very low contrast», 1,16:1): medía el texto de la etiqueta activa contra el fondo claro del botón. En pantalla eso no ocurre, porque la etiqueta activa se apoya sobre la píldora oscura que se desliza, pero esa píldora es el pseudo-elemento `::before` y WAVE no la tiene en cuenta al medir. Se ha corregido dando a la etiqueta activa el mismo relleno oscuro como fondo real, sin quitar la píldora que se desliza (`style/estilos.css`):
+WAVE detectó un error de contraste en el interruptor de idioma («Very low contrast», 1,16:1): medía el texto de la etiqueta activa contra el fondo claro del botón. En pantalla eso no ocurre, porque la etiqueta activa se apoya sobre la píldora oscura que se desliza, pero esa píldora es el pseudo-elemento `::before` y WAVE no la tiene en cuenta al medir. Se ha corregido dando a la etiqueta activa el mismo relleno oscuro como fondo real, sin quitar la píldora que se desliza (`style/estilos.css`):
 
 ```css
 .boton-idioma:not(.en) span:nth-child(1),
