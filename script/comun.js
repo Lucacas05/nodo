@@ -49,6 +49,17 @@ const textos = {
     listo: "Listo",
     etiquetas: "Etiquetas",
     relacionadas: "Noticias relacionadas",
+    comentarios: "Comentarios",
+    unComentario: "comentario",
+    variosComentarios: "comentarios",
+    nombre: "Nombre (opcional)",
+    tuComentario: "Tu comentario",
+    publicar: "Publicar",
+    borrar: "Borrar",
+    anonimo: "Anónimo",
+    sinComentarios: "Todavía no hay comentarios.",
+    sinComentariosTexto: "Sé la primera persona en comentar esta noticia.",
+    comentarioVacio: "Escribe un comentario antes de publicarlo.",
     guardadosSub: "Solo en este navegador.",
     unaGuardada: "noticia guardada",
     variasGuardadas: "noticias guardadas",
@@ -115,6 +126,17 @@ const textos = {
     listo: "Done",
     etiquetas: "Tags",
     relacionadas: "Related news",
+    comentarios: "Comments",
+    unComentario: "comment",
+    variosComentarios: "comments",
+    nombre: "Name (optional)",
+    tuComentario: "Your comment",
+    publicar: "Post",
+    borrar: "Delete",
+    anonimo: "Anonymous",
+    sinComentarios: "No comments yet.",
+    sinComentariosTexto: "Be the first person to comment on this article.",
+    comentarioVacio: "Write a comment before posting it.",
     guardadosSub: "Only in this browser.",
     unaGuardada: "saved article",
     variasGuardadas: "saved articles",
@@ -239,6 +261,15 @@ function nombreCategoria(clave) {
 // Obtiene el nombre visible de la etiqueta en el idioma activo.
 function nombreEtiqueta(clave) {
   return etiquetas[clave][idioma];
+}
+
+// Escapa el texto escrito por la persona antes de insertarlo en el HTML.
+function escapar(texto) {
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 // Genera el botón con el texto y el aspecto correspondientes al estado de guardado.

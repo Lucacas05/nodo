@@ -12,7 +12,7 @@ Hecha solo con HTML, CSS y JavaScript. Para verla basta con abrir `src/index.htm
 - `src/explorar.html`: búsqueda, categorías y etiquetas
 - `src/indice.html`: noticias por categoría y archivo por meses
 - `src/guardados.html`: noticias guardadas en este navegador
-- `src/noticia.html?id=...`: lectura de una noticia, con ajustes de tema y tamaño de letra
+- `src/noticia.html?id=...`: lectura de una noticia, con ajustes de tema y tamaño de letra y comentarios locales
 
 ## Estructura
 
