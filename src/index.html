@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nodo · Noticia</title>
-  <link rel="icon" href="assets/icon.svg">
+  <title>nodo · Inicio</title>
+  <link rel="icon" href="../images/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="../style/estilos.css">
 </head>
 <body>
-  <!-- Barra de progreso controlada por noticia.js. -->
-  <div id="progreso" class="progreso"></div>
   <div class="pagina">
     <header class="cabecera">
       <!-- Logo solo para ratón; «Inicio» cubre teclado y lector de pantalla. -->
       <a class="logo" href="index.html" aria-hidden="true" tabindex="-1">nodo</a>
       <button class="boton-idioma idioma-movil" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
       <nav class="nav">
-        <a href="index.html" data-t="inicio">Inicio</a>
+        <a href="index.html" class="activo" data-t="inicio">Inicio</a>
         <a href="explorar.html" data-t="explorar">Explorar</a>
         <a href="indice.html" data-t="indice">Índice</a>
         <a href="guardados.html" data-t="guardados">Guardados</a>
@@ -38,16 +36,18 @@
     </div>
 
     <main class="contenido">
-      <!-- Contenido generado por noticia.js. -->
-      <div id="noticia" class="noticia"></div>
+      <h1 data-t="ultimas">Últimas noticias</h1>
+      <p class="subtitulo" data-t="ultimasSub">Tecnología y grandes empresas, en pocos minutos.</p>
+      <!-- Tarjetas generadas por inicio.js. -->
+      <div id="lista"></div>
     </main>
 
     <footer class="pie" data-t="pie">nodo · Tecnología en breve.</footer>
   </div>
 
   <!-- Carga: datos, utilidades y página. -->
-  <script src="js/datos.js"></script>
-  <script src="js/comun.js"></script>
-  <script src="js/noticia.js"></script>
+  <script src="../script/datos.js"></script>
+  <script src="../script/comun.js"></script>
+  <script src="../script/inicio.js"></script>
 </body>
 </html>

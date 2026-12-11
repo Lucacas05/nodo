@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nodo · Índice</title>
-  <link rel="icon" href="assets/icon.svg">
+  <title>nodo · Guardados</title>
+  <link rel="icon" href="../images/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="../style/estilos.css">
 </head>
 <body>
   <div class="pagina">
@@ -19,8 +19,8 @@
       <nav class="nav">
         <a href="index.html" data-t="inicio">Inicio</a>
         <a href="explorar.html" data-t="explorar">Explorar</a>
-        <a href="indice.html" class="activo" data-t="indice">Índice</a>
-        <a href="guardados.html" data-t="guardados">Guardados</a>
+        <a href="indice.html" data-t="indice">Índice</a>
+        <a href="guardados.html" class="activo" data-t="guardados">Guardados</a>
         <button class="boton-idioma" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
       </nav>
       <button class="boton" id="abrir-menu" data-t="menu">Menú</button>
@@ -36,21 +36,19 @@
     </div>
 
     <main class="contenido">
-      <h1 data-t="indice">Índice</h1>
-      <p class="subtitulo" data-t="indiceSub">Todas las noticias ordenadas por categoría y por mes.</p>
-      <!-- Agrupaciones generadas por indice.js. -->
-      <h2 class="seccion" data-t="categorias">Categorías</h2>
-      <div id="por-categoria"></div>
-      <h2 class="seccion" data-t="archivo">Archivo</h2>
-      <div id="por-mes"></div>
+      <h1 data-t="guardados">Guardados</h1>
+      <p class="subtitulo" data-t="guardadosSub">Solo en este navegador.</p>
+      <!-- Contador y lista generados por guardados.js. -->
+      <p id="contador" class="contador"></p>
+      <div id="lista"></div>
     </main>
 
     <footer class="pie" data-t="pie">nodo · Tecnología en breve.</footer>
   </div>
 
   <!-- Carga: datos, utilidades y página. -->
-  <script src="js/datos.js"></script>
-  <script src="js/comun.js"></script>
-  <script src="js/indice.js"></script>
+  <script src="../script/datos.js"></script>
+  <script src="../script/comun.js"></script>
+  <script src="../script/guardados.js"></script>
 </body>
 </html>

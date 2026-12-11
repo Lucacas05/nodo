@@ -355,20 +355,20 @@ Los ajustes se abren dentro de la propia noticia. En los tres temas, la opción 
 
 == Tecnologías y organización del código
 
-El prototipo está hecho solo con HTML, CSS y JavaScript, sin frameworks, para que funcione abriendo `index.html` en el navegador. La única dependencia externa es la tipografía Inter de Google Fonts. Las noticias de ejemplo están en `js/datos.js` en español y en inglés, y las preferencias (idioma, tema, tamaño y guardados) se conservan con `localStorage`.
+El prototipo está hecho solo con HTML, CSS y JavaScript, sin frameworks, para que funcione abriendo `src/index.html` en el navegador. La única dependencia externa es la tipografía Inter de Google Fonts. Las noticias de ejemplo están en `script/datos.js` en español y en inglés, y las preferencias (idioma, tema, tamaño y guardados) se conservan con `localStorage`.
 
 #figure(
   table(
     columns: (auto, 1fr),
     table.header[Fichero][Contenido],
-    [`index.html` · `inicio.js`], [Portada con las últimas noticias.],
-    [`explorar.html` · `explorar.js`], [Búsqueda, categorías, etiquetas y resultados con resaltado.],
-    [`indice.html` · `indice.js`], [Índice automático por categoría y archivo por meses.],
-    [`guardados.html` · `guardados.js`], [Noticias guardadas en este navegador.],
-    [`noticia.html` · `noticia.js`], [Plantilla de noticia, ajustes de lectura, barra de progreso y relacionadas.],
-    [`js/comun.js`], [Textos ES/EN, tema, tamaño, guardados, tiempo de lectura y tarjeta de noticia compartida.],
-    [`js/datos.js`], [Categorías, etiquetas y noticias de ejemplo en los dos idiomas.],
-    [`css/estilos.css`], [Estilos, variables de color de los tres temas y diseño adaptable.],
+    [`src/index.html` · `script/inicio.js`], [Portada con las últimas noticias.],
+    [`src/explorar.html` · `script/explorar.js`], [Búsqueda, categorías, etiquetas y resultados con resaltado.],
+    [`src/indice.html` · `script/indice.js`], [Índice automático por categoría y archivo por meses.],
+    [`src/guardados.html` · `script/guardados.js`], [Noticias guardadas en este navegador.],
+    [`src/noticia.html` · `script/noticia.js`], [Plantilla de noticia, ajustes de lectura, barra de progreso y relacionadas.],
+    [`script/comun.js`], [Textos ES/EN, tema, tamaño, guardados, tiempo de lectura y tarjeta de noticia compartida.],
+    [`script/datos.js`], [Categorías, etiquetas y noticias de ejemplo en los dos idiomas.],
+    [`style/estilos.css`], [Estilos, variables de color de los tres temas y diseño adaptable.],
   ),
   caption: [Ficheros del prototipo.],
 ) <tab-ficheros>
@@ -593,11 +593,11 @@ Se ha evaluado el sitio con la extensión de navegador de WAVE @wave, tal y como
   table(
     columns: (1.5fr, 1fr, 1fr, 1fr),
     table.header[Página][Errores][Contraste][Avisos],
-    [`index.html`], [0], [0], [1],
-    [`explorar.html`], [0], [0], [1],
-    [`indice.html`], [0], [0], [1],
-    [`guardados.html`], [0], [0], [1],
-    [`noticia.html`], [0], [0], [1],
+    [`src/index.html`], [0], [0], [1],
+    [`src/explorar.html`], [0], [0], [1],
+    [`src/indice.html`], [0], [0], [1],
+    [`src/guardados.html`], [0], [0], [1],
+    [`src/noticia.html`], [0], [0], [1],
   ),
   caption: [Resultados de WAVE por página, con el tema claro y el idioma español. Los estados interactivos, los otros dos temas y el inglés dan los mismos números.],
 ) <tab-wave>
@@ -606,12 +606,12 @@ La @fig-wave recoge la extensión sobre la portada: sin errores, sin errores de 
 
 #figure(
   marco("img/accesibilidad/wave-index.png"),
-  caption: [La extensión de WAVE sobre `index.html`: 0 errores y 0 errores de contraste, con el aviso del enlace redundante.],
+  caption: [La extensión de WAVE sobre `src/index.html`: 0 errores y 0 errores de contraste, con el aviso del enlace redundante.],
 ) <fig-wave>
 
 === El error de contraste detectado y corregido
 
-En la primera pasada, WAVE detectó un error de contraste en el interruptor de idioma («Very low contrast», 1,16:1): medía el texto de la etiqueta activa contra el fondo claro del botón. En pantalla eso no ocurre, porque la etiqueta activa se apoya sobre la píldora oscura que se desliza, pero esa píldora es el pseudo-elemento `::before` y WAVE no la tiene en cuenta al medir. Se ha corregido dando a la etiqueta activa el mismo relleno oscuro como fondo real, sin quitar la píldora que se desliza (`css/estilos.css`):
+En la primera pasada, WAVE detectó un error de contraste en el interruptor de idioma («Very low contrast», 1,16:1): medía el texto de la etiqueta activa contra el fondo claro del botón. En pantalla eso no ocurre, porque la etiqueta activa se apoya sobre la píldora oscura que se desliza, pero esa píldora es el pseudo-elemento `::before` y WAVE no la tiene en cuenta al medir. Se ha corregido dando a la etiqueta activa el mismo relleno oscuro como fondo real, sin quitar la píldora que se desliza (`style/estilos.css`):
 
 ```css
 .boton-idioma:not(.en) span:nth-child(1),
@@ -638,11 +638,11 @@ Antes de entregar, los cinco HTML se han validado con el W3C Markup Validation S
   table(
     columns: (1.5fr, 1fr, 1fr),
     table.header[Página][Errores][Avisos],
-    [`index.html`], [0], [0],
-    [`explorar.html`], [0], [0],
-    [`indice.html`], [0], [0],
-    [`guardados.html`], [0], [0],
-    [`noticia.html`], [0], [0],
+    [`src/index.html`], [0], [0],
+    [`src/explorar.html`], [0], [0],
+    [`src/indice.html`], [0], [0],
+    [`src/guardados.html`], [0], [0],
+    [`src/noticia.html`], [0], [0],
   ),
   caption: [Resultados del W3C Markup Validation Service por página.],
 ) <tab-w3c>
@@ -751,9 +751,9 @@ Además del cuestionario, el grupo evaluador propuso cuatro mejoras a partir de 
 
 A partir de estas sugerencias se han hecho tres cambios en el prototipo y se ha decidido el alcance del cuarto punto:
 
-+ *Etiquetas con acceso visible en Explorar.* Categorías y etiquetas forman ahora dos grupos rotulados con sus chips en la propia página, de modo que las etiquetas se descubren sin necesidad de abrir un resultado y se activan o se quitan con un clic. Además, los filtros activos indican su tipo —«Categoría: IA · quitar» y «Etiqueta: IA · quitar»—, con lo que ya no se confunde la categoría «IA» con la etiqueta «IA» (@fig-impl-explorar; `explorar.html` y `js/explorar.js`).
-+ *Guardados más cerca en móvil.* Cuando la noticia está guardada, junto al botón «#sym.checkmark Noticia guardada» aparece el enlace «Ver guardados #sym.arrow», que lleva directamente a la sección de guardados y evita tener que abrir el menú en el móvil (`js/noticia.js`).
-+ *Barra de progreso más visible.* La barra pasa de 4 a 6 px y se dibuja sobre una pista de fondo que ocupa todo el ancho de la pantalla, de modo que se percibe desde el inicio de la lectura, no solo cuando avanza (`css/estilos.css` y `js/noticia.js`).
++ *Etiquetas con acceso visible en Explorar.* Categorías y etiquetas forman ahora dos grupos rotulados con sus chips en la propia página, de modo que las etiquetas se descubren sin necesidad de abrir un resultado y se activan o se quitan con un clic. Además, los filtros activos indican su tipo —«Categoría: IA · quitar» y «Etiqueta: IA · quitar»—, con lo que ya no se confunde la categoría «IA» con la etiqueta «IA» (@fig-impl-explorar; `src/explorar.html` y `script/explorar.js`).
++ *Guardados más cerca en móvil.* Cuando la noticia está guardada, junto al botón «#sym.checkmark Noticia guardada» aparece el enlace «Ver guardados #sym.arrow», que lleva directamente a la sección de guardados y evita tener que abrir el menú en el móvil (`script/noticia.js`).
++ *Barra de progreso más visible.* La barra pasa de 4 a 6 px y se dibuja sobre una pista de fondo que ocupa todo el ancho de la pantalla, de modo que se percibe desde el inicio de la lectura, no solo cuando avanza (`style/estilos.css` y `script/noticia.js`).
 + *Comentarios.* No se han implementado. Un sistema de comentarios necesita un servidor que almacene los mensajes y una forma de identificar a quien comenta, y nodo es un prototipo estático, hecho solo con HTML, CSS y JavaScript y que se abre directamente en el navegador, sin cuentas. La única alternativa sin servidor, guardar los comentarios en `localStorage`, daría a cada lector una lista privada que nadie más vería, lo que no responde a lo que buscaba el grupo evaluador, y recurrir a un servicio externo (por ejemplo, Disqus) añadiría una dependencia ajena al prototipo. Por eso los comentarios se mantienen como evolución futura junto a las cuentas de usuario (@conclusiones), dentro del límite de alcance ya declarado (@objetivo).
 
 Los tres primeros cambios no alteran la estructura ni la navegación del sitio (@estructura): acortan recorridos y hacen más visible el estado, sin añadir pantallas nuevas.
