@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nodo · Inicio</title>
-  <link rel="icon" href="assets/icon.svg">
+  <title>nodo · Explorar</title>
+  <link rel="icon" href="../images/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="../style/estilos.css">
 </head>
 <body>
   <div class="pagina">
@@ -17,8 +17,8 @@
       <a class="logo" href="index.html" aria-hidden="true" tabindex="-1">nodo</a>
       <button class="boton-idioma idioma-movil" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
       <nav class="nav">
-        <a href="index.html" class="activo" data-t="inicio">Inicio</a>
-        <a href="explorar.html" data-t="explorar">Explorar</a>
+        <a href="index.html" data-t="inicio">Inicio</a>
+        <a href="explorar.html" class="activo" data-t="explorar">Explorar</a>
         <a href="indice.html" data-t="indice">Índice</a>
         <a href="guardados.html" data-t="guardados">Guardados</a>
         <button class="boton-idioma" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
@@ -36,18 +36,32 @@
     </div>
 
     <main class="contenido">
-      <h1 data-t="ultimas">Últimas noticias</h1>
-      <p class="subtitulo" data-t="ultimasSub">Tecnología y grandes empresas, en pocos minutos.</p>
-      <!-- Tarjetas generadas por inicio.js. -->
-      <div id="lista"></div>
+      <h1 data-t="explorar">Explorar</h1>
+      <form id="formulario" class="buscador">
+        <label for="busqueda" data-t="buscarNoticias">Buscar noticias</label>
+        <div class="buscador-fila">
+          <input type="search" id="busqueda" autocomplete="off">
+          <button type="submit" class="boton boton-negro" data-t="buscar">Buscar</button>
+        </div>
+      </form>
+      <!-- Filtros generados por explorar.js. -->
+      <div class="grupo-filtros">
+        <p class="grupo-filtros-titulo" data-t="categorias">Categorías</p>
+        <div id="categorias" class="chips"></div>
+        <p class="grupo-filtros-titulo" data-t="etiquetas">Etiquetas</p>
+        <div id="etiquetas" class="chips"></div>
+      </div>
+      <div id="filtros-activos" class="chips"></div>
+      <p id="contador" class="contador"></p>
+      <div id="resultados"></div>
     </main>
 
     <footer class="pie" data-t="pie">nodo · Tecnología en breve.</footer>
   </div>
 
   <!-- Carga: datos, utilidades y página. -->
-  <script src="js/datos.js"></script>
-  <script src="js/comun.js"></script>
-  <script src="js/inicio.js"></script>
+  <script src="../script/datos.js"></script>
+  <script src="../script/comun.js"></script>
+  <script src="../script/explorar.js"></script>
 </body>
 </html>

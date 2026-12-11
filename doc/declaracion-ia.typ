@@ -73,13 +73,13 @@ El análisis de los sitios similares, las personas, el objetivo, la lista de fun
 
 Hemos revisado todo lo generado con IA antes de incorporarlo. Sobre la primera versión de la web, hicimos a mano varios cambios de interfaz y de experiencia de usuario para mejorar la accesibilidad y la experiencia de uso.
 
-En particular, en el historial de commits quedan recogidos cinco cambios manuales que aplicamos sobre esa primera versión (llevados a cabo por Lucas):
+En particular, sobre esa primera versión se aplicaron a mano cinco cambios de interfaz:
 
-- Separamos el botón de guardar del tiempo de lectura, aumentando el espacio entre ambos de 4 a 16 px para distinguir mejor la información de la acción (`399c7e0`).
-- Sustituimos el botón de idioma por un interruptor deslizante ES/EN que muestra el idioma activo y tiene una etiqueta accesible que indica a qué idioma cambia (`162d84f`).
-- Aumentamos a 12 px los textos secundarios de las tarjetas, el tiempo de lectura, los metadatos de las noticias y el pie de página para facilitar su lectura (`565d3f0`).
-- Añadimos una marca de verificación al texto de las noticias guardadas, tanto en español como en inglés, para reforzar la confirmación de la acción (`7127bd3`).
-- Suavizamos la apariencia de la sección activa del menú, quitando el borde visible y el subrayado, y separamos los subrayados del texto en los demás enlaces (`1637ca4`).
+- Separar el botón de guardar del tiempo de lectura, aumentando el espacio entre ambos de 4 a 16 px para distinguir mejor la información de la acción.
+- Sustituir el botón de idioma por un interruptor deslizante ES/EN que muestra el idioma activo y tiene una etiqueta accesible que indica a qué idioma cambia.
+- Aumentar a 12 px los textos secundarios de las tarjetas, el tiempo de lectura, los metadatos de las noticias y el pie de página para facilitar su lectura.
+- Añadir una marca de verificación al texto de las noticias guardadas, tanto en español como en inglés, para reforzar la confirmación de la acción.
+- Suavizar la apariencia de la sección activa del menú, quitando el borde visible y el subrayado, y separar los subrayados del texto en los demás enlaces.
 
 También revisamos y adaptamos los textos de la memoria. Al pedir ayuda con el formato en Typst, la IA añadía en ocasiones textos innecesarios o mal redactados; eliminamos los que no hacían falta y reescribimos las partes cuya redacción debía corregirse antes de incorporarlas a la memoria.
 
