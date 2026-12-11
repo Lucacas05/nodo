@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 
+/* Colores por defecto del tema claro. */
 body {
   --fondo: #ffffff;
   --texto: #1a1a1a;
@@ -48,6 +49,7 @@ body.tema-sepia {
   --activo-texto: #f4ead9;
 }
 
+/* Tamaño del texto de las noticias. */
 body.letra-pequena { --letra: 14px; }
 body.letra-mediana { --letra: 16px; }
 body.letra-grande { --letra: 20px; }
@@ -136,6 +138,7 @@ button {
   font-size: 11px;
   font-weight: 600;
   text-align: center;
+  /* El botón recibe el clic. */
   pointer-events: none;
 }
 
@@ -162,9 +165,7 @@ button {
   transform: translateX(100%);
 }
 
-/* etiqueta activa del interruptor: además de la píldora deslizante (::before),
-   lleva el relleno oscuro como fondo real, porque las herramientas de medición
-   de contraste (WAVE) no ven los pseudo-elementos */
+/* Fondo real para que WAVE mida el contraste de la opción activa. */
 .boton-idioma:not(.en) span:nth-child(1),
 .boton-idioma.en span:nth-child(2) {
   color: var(--activo-texto);
@@ -223,6 +224,7 @@ button {
   transition: background 0.15s, border-color 0.15s;
 }
 
+/* Estado activo reconocible sin depender del color. */
 .chip.activo {
   background: var(--gris);
   text-decoration: underline;
@@ -254,6 +256,7 @@ button {
   text-decoration: underline;
 }
 
+/* Foco visible al navegar con teclado. */
 :focus-visible {
   outline: 2px solid var(--texto);
   outline-offset: 2px;
@@ -368,6 +371,7 @@ h1 {
   text-decoration: underline;
 }
 
+/* Coincidencias en negrita y subrayado. */
 mark {
   background: none;
   color: inherit;
@@ -459,7 +463,7 @@ mark {
   z-index: 10;
 }
 
-/* relleno de la barra: su ancho lo fija la variable --progreso desde el JS */
+/* Ancho del relleno controlado desde JS. */
 .progreso::before {
   content: "";
   display: block;
@@ -511,7 +515,7 @@ mark {
   margin-bottom: 20px;
 }
 
-/* acceso directo a Guardados cuando la noticia está guardada */
+/* Acceso directo a Guardados. */
 .acciones .enlace-guardados {
   font-size: 13px;
   padding: 7px 0;
@@ -647,6 +651,7 @@ mark {
     align-items: flex-start;
   }
 
+  /* El menú móvil sustituye al contenido. */
   .menu-abierto .contenido,
   .menu-abierto .pie {
     display: none;

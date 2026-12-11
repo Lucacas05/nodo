@@ -1,7 +1,9 @@
+// Noticia seleccionada por el id de la URL.
 const id = new URLSearchParams(location.search).get("id");
 const noticia = buscarNoticia(id);
 let ajustesAbiertos = false;
 
+// Muestra «Hoy» o la fecha completa de publicación en el idioma activo.
 function fechaNoticia() {
   const fecha = new Date(noticia.fecha);
   if (fecha.toDateString() == new Date().toDateString()) {
@@ -10,6 +12,7 @@ function fechaNoticia() {
   return fecha.toLocaleDateString(idioma, { day: "numeric", month: "long", year: "numeric" });
 }
 
+// Suma un punto por categoría y por etiqueta compartida; devuelve las tres más afines.
 function relacionadas() {
   return noticias
     .filter(function (otra) { return otra.id != noticia.id; })
@@ -26,12 +29,14 @@ function relacionadas() {
     .slice(0, 3);
 }
 
+// Genera una opción de tema o tamaño e indica si está seleccionada, también con ARIA.
 function botonAjuste(tipo, valor) {
   const elegido = tipo == "tema" ? tema : tamano;
   const activo = elegido == valor;
   return `<button class="chip ${activo ? "activo" : ""}" data-${tipo}="${valor}" aria-pressed="${activo}">${t(valor)}</button>`;
 }
 
+// Genera la noticia, sus controles y las relacionadas, o un aviso si el id no existe.
 function pintarPagina() {
   const caja = document.getElementById("noticia");
 
@@ -92,13 +97,15 @@ function pintarPagina() {
   caja.innerHTML = html;
 }
 
+// Actualiza la barra superior según el porcentaje de desplazamiento de la página.
 function moverProgreso() {
   const total = document.documentElement.scrollHeight - window.innerHeight;
+  // Sin desplazamiento, el progreso es del 100 %.
   let porcentaje = 100;
   if (total > 0) {
     porcentaje = (window.scrollY / total) * 100;
   }
-  // el ancho del relleno lo fija la variable --progreso de la barra
+  // Actualiza el ancho del relleno.
   document.getElementById("progreso").style.setProperty("--progreso", porcentaje + "%");
 }
 
@@ -124,6 +131,7 @@ document.addEventListener("click", function (e) {
     pintarPagina();
   }
   if (e.target.id == "volver" && history.length > 1) {
+    // Usa el historial si hay una página anterior.
     e.preventDefault();
     history.back();
   }

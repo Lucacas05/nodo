@@ -1,3 +1,4 @@
+// Búsqueda y filtros iniciales desde la URL.
 const parametros = new URLSearchParams(location.search);
 let busqueda = parametros.get("q") || "";
 let categoria = parametros.get("cat") || "todas";
@@ -6,10 +7,13 @@ let etiqueta = parametros.get("etiqueta") || "";
 const campo = document.getElementById("busqueda");
 campo.value = busqueda;
 
+// Prepara el texto para buscar sin distinguir mayúsculas ni tildes.
 function normalizar(texto) {
+  // Separa las tildes y las elimina.
   return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
+// Comprueba si el carácter forma parte de una palabra para delimitar las coincidencias.
 function esLetra(caracter) {
   return /[a-z0-9ñ]/.test(caracter);
 }
@@ -23,10 +27,12 @@ function buscarEn(texto, termino, desde) {
   return i;
 }
 
+// Indica si el texto contiene una coincidencia válida para el buscador.
 function coincide(texto, termino) {
   return buscarEn(normalizar(texto), normalizar(termino), 0) != -1;
 }
 
+// Envuelve las coincidencias en <mark> para destacarlas en el título y el resumen.
 function resaltar(texto, termino) {
   if (termino == "") return texto;
   const textoNormal = normalizar(texto);
@@ -35,6 +41,7 @@ function resaltar(texto, termino) {
   let ultimo = 0;
   let i = buscarEn(textoNormal, buscado, 0);
   while (i != -1) {
+    // Conserva la escritura original al resaltar.
     resultado += texto.slice(ultimo, i) + "<mark>" + texto.slice(i, i + buscado.length) + "</mark>";
     ultimo = i + buscado.length;
     i = buscarEn(textoNormal, buscado, ultimo);
@@ -42,6 +49,7 @@ function resaltar(texto, termino) {
   return resultado + texto.slice(ultimo);
 }
 
+// Sirve tanto para filtrar como para explicar en qué campos coincide el resultado.
 function dondeCoincide(noticia) {
   const datos = noticia[idioma];
   const nombres = noticia.etiquetas.map(nombreEtiqueta).join(" ");
@@ -53,17 +61,20 @@ function dondeCoincide(noticia) {
   return sitios;
 }
 
+// Refleja la búsqueda y los filtros activos en un enlace que se puede compartir.
 function actualizarUrl() {
   const nuevos = new URLSearchParams();
   if (busqueda) nuevos.set("q", busqueda);
   if (categoria != "todas") nuevos.set("cat", categoria);
   if (etiqueta) nuevos.set("etiqueta", etiqueta);
   const texto = nuevos.toString();
+  // Cambia la URL sin recargar ni ampliar el historial.
   history.replaceState(null, "", texto ? "?" + texto : "explorar.html");
 }
 
+// Genera los botones de categorías, etiquetas y filtros activos de Explorar.
 function pintarFiltros() {
-  // categorias: siempre se muestra «Todas» para poder quitar el filtro de un clic
+  // «Todas» permite quitar el filtro de categoría.
   let html = `<button class="chip ${categoria == "todas" ? "activo" : ""}" data-categoria="todas" aria-pressed="${categoria == "todas"}">${t("todas")}</button>`;
   for (const clave in categorias) {
     const activa = categoria == clave;
@@ -71,7 +82,7 @@ function pintarFiltros() {
   }
   document.getElementById("categorias").innerHTML = html;
 
-  // etiquetas: acceso visible desde la propia página, no solo desde los resultados
+  // Etiquetas disponibles para filtrar.
   html = "";
   for (const clave in etiquetas) {
     const activa = etiqueta == clave;
@@ -79,7 +90,7 @@ function pintarFiltros() {
   }
   document.getElementById("etiquetas").innerHTML = html;
 
-  // filtros activos: se indica el tipo para no confundir «IA» categoría con «IA» etiqueta
+  // Distingue categorías y etiquetas activas.
   html = "";
   if (categoria != "todas") {
     html += `<button class="chip activo" id="quitar-categoria">${t("categoria")}: ${nombreCategoria(categoria)} · ${t("quitar").toLowerCase()}</button>`;
@@ -93,10 +104,12 @@ function pintarFiltros() {
   document.getElementById("filtros-activos").innerHTML = html;
 }
 
+// Aplica los filtros y actualiza el contador y las tarjetas de resultados.
 function pintarPagina() {
   pintarFiltros();
   actualizarUrl();
 
+  // Debe cumplir todos los filtros activos.
   const resultados = noticiasOrdenadas().filter(function (noticia) {
     if (categoria != "todas" && noticia.categoria != categoria) return false;
     if (etiqueta && !noticia.etiquetas.includes(etiqueta)) return false;
@@ -141,6 +154,7 @@ function pintarPagina() {
   caja.innerHTML = html;
 }
 
+// Borra la búsqueda y todos los filtros para volver a mostrar las noticias.
 function limpiar() {
   busqueda = "";
   categoria = "todas";

@@ -11,10 +11,11 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- Barra de progreso controlada por noticia.js. -->
   <div id="progreso" class="progreso"></div>
   <div class="pagina">
     <header class="cabecera">
-      <!-- el logotipo enlaza a la portada solo con el ratón: el enlace «Inicio» ya cubre esta función con teclado y lector de pantalla -->
+      <!-- Logo solo para ratón; «Inicio» cubre teclado y lector de pantalla. -->
       <a class="logo" href="index.html" aria-hidden="true" tabindex="-1">nodo</a>
       <button class="boton-idioma idioma-movil" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
       <nav class="nav">
@@ -37,12 +38,14 @@
     </div>
 
     <main class="contenido">
+      <!-- Contenido generado por noticia.js. -->
       <div id="noticia" class="noticia"></div>
     </main>
 
     <footer class="pie" data-t="pie">nodo · Tecnología en breve.</footer>
   </div>
 
+  <!-- Carga: datos, utilidades y página. -->
   <script src="js/datos.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/noticia.js"></script>

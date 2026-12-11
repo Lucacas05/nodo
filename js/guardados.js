@@ -1,4 +1,6 @@
+// Muestra las noticias guardadas y su contador, o una ayuda si la lista está vacía.
 function pintarPagina() {
+  // Filtra las guardadas en orden cronológico.
   const guardados = noticiasOrdenadas().filter(function (noticia) {
     return estaGuardada(noticia.id);
   });

@@ -1,3 +1,4 @@
+// Claves fijas y nombres traducidos.
 const categorias = {
   ia: { es: "IA", en: "AI" },
   dispositivos: { es: "Dispositivos", en: "Devices" },
@@ -19,6 +20,7 @@ const etiquetas = {
   chips: { es: "Chips", en: "Chips" }
 };
 
+// Noticias ES/EN; cada elemento de texto es un párrafo.
 const noticias = [
   {
     id: "ia-ordenadores",

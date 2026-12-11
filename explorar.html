@@ -13,7 +13,7 @@
 <body>
   <div class="pagina">
     <header class="cabecera">
-      <!-- el logotipo enlaza a la portada solo con el ratón: el enlace «Inicio» ya cubre esta función con teclado y lector de pantalla -->
+      <!-- Logo solo para ratón; «Inicio» cubre teclado y lector de pantalla. -->
       <a class="logo" href="index.html" aria-hidden="true" tabindex="-1">nodo</a>
       <button class="boton-idioma idioma-movil" aria-label="Cambiar a inglés"><span>ES</span><span>EN</span></button>
       <nav class="nav">
@@ -44,6 +44,7 @@
           <button type="submit" class="boton boton-negro" data-t="buscar">Buscar</button>
         </div>
       </form>
+      <!-- Filtros generados por explorar.js. -->
       <div class="grupo-filtros">
         <p class="grupo-filtros-titulo" data-t="categorias">Categorías</p>
         <div id="categorias" class="chips"></div>
@@ -58,6 +59,7 @@
     <footer class="pie" data-t="pie">nodo · Tecnología en breve.</footer>
   </div>
 
+  <!-- Carga: datos, utilidades y página. -->
   <script src="js/datos.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/explorar.js"></script>

@@ -1,8 +1,10 @@
+// Genera una entrada del índice con el título enlazado y la fecha abreviada.
 function enlaceNoticia(noticia) {
   const fecha = new Date(noticia.fecha).toLocaleDateString(idioma, { day: "numeric", month: "short" });
   return `<li><a href="noticia.html?id=${noticia.id}">${noticia[idioma].titulo}</a><span>${fecha}</span></li>`;
 }
 
+// Construye el índice por categorías y el archivo por meses a partir de las noticias.
 function pintarPagina() {
   const lista = noticiasOrdenadas();
 
@@ -19,6 +21,7 @@ function pintarPagina() {
 
   html = "";
   let mesAnterior = "";
+  // Nuevo grupo al cambiar de mes o año.
   lista.forEach(function (noticia) {
     let mes = new Date(noticia.fecha).toLocaleDateString(idioma, { month: "long", year: "numeric" });
     mes = mes.charAt(0).toUpperCase() + mes.slice(1);

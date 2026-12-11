@@ -1,3 +1,4 @@
+// Textos ES/EN asociados a las claves data-t.
 const textos = {
   es: {
     inicio: "Inicio",
@@ -133,15 +134,18 @@ const textos = {
   }
 };
 
+// Preferencias guardadas en este navegador.
 let idioma = localStorage.getItem("idioma") || "es";
 let tema = localStorage.getItem("tema") || "claro";
 let tamano = localStorage.getItem("tamano") || "mediana";
 
+// Obtiene un texto de la interfaz en el idioma seleccionado.
 function t(clave) {
   return textos[idioma][clave];
 }
 
 function traducirPagina() {
+  // Traducción del HTML e idioma para lectores de pantalla.
   document.documentElement.lang = idioma;
   document.querySelectorAll("[data-t]").forEach(function (el) {
     el.textContent = t(el.dataset.t);
@@ -162,11 +166,13 @@ function cambiarIdioma() {
   idioma = idioma == "es" ? "en" : "es";
   localStorage.setItem("idioma", idioma);
   traducirPagina();
+  // Actualiza también el contenido dinámico de la página.
   if (typeof pintarPagina == "function") {
     pintarPagina();
   }
 }
 
+// Las clases activan las variables de color y tamaño definidas en estilos.css.
 function aplicarTema() {
   document.body.classList.remove("tema-claro", "tema-oscuro", "tema-sepia");
   document.body.classList.add("tema-" + tema);
@@ -174,6 +180,7 @@ function aplicarTema() {
   document.body.classList.add("letra-" + tamano);
 }
 
+// Se almacenan solo los identificadores; el contenido se obtiene de datos.js.
 function leerGuardados() {
   return JSON.parse(localStorage.getItem("guardados") || "[]");
 }
@@ -182,6 +189,7 @@ function estaGuardada(id) {
   return leerGuardados().includes(id);
 }
 
+// Alterna entre guardar y quitar la noticia y conserva el cambio en el navegador.
 function cambiarGuardado(id) {
   let lista = leerGuardados();
   if (lista.includes(id)) {
@@ -197,16 +205,19 @@ function buscarNoticia(id) {
 }
 
 function noticiasOrdenadas() {
+  // Ordena sin modificar los datos originales.
   return noticias.slice().sort(function (a, b) {
     return new Date(b.fecha) - new Date(a.fecha);
   });
 }
 
+// Estimación a 200 palabras por minuto en el idioma activo, con un mínimo de un minuto.
 function minutosLectura(noticia) {
   const palabras = noticia[idioma].texto.join(" ").split(/\s+/).length;
   return Math.max(1, Math.ceil(palabras / 200));
 }
 
+// Muestra el tiempo transcurrido; a partir de una semana muestra la fecha.
 function haceCuanto(fecha) {
   const minutos = Math.floor((new Date() - new Date(fecha)) / 60000);
   const antes = idioma == "es" ? t("hace") + " " : "";
@@ -220,14 +231,17 @@ function haceCuanto(fecha) {
   return new Date(fecha).toLocaleDateString(idioma, { day: "numeric", month: "short", year: "numeric" });
 }
 
+// Obtiene el nombre visible de la categoría en el idioma activo.
 function nombreCategoria(clave) {
   return categorias[clave][idioma];
 }
 
+// Obtiene el nombre visible de la etiqueta en el idioma activo.
 function nombreEtiqueta(clave) {
   return etiquetas[clave][idioma];
 }
 
+// Genera el botón con el texto y el aspecto correspondientes al estado de guardado.
 function botonGuardar(id) {
   if (estaGuardada(id)) {
     return '<button class="boton boton-guardar activo" data-id="' + id + '">' + t("guardado") + "</button>";
@@ -235,6 +249,7 @@ function botonGuardar(id) {
   return '<button class="boton boton-guardar" data-id="' + id + '">' + t("guardar") + "</button>";
 }
 
+// Plantilla común: Explorar aporta el resaltado y Guardados cambia el botón por «Quitar».
 function crearTarjeta(noticia, opciones) {
   opciones = opciones || {};
   const titulo = opciones.titulo || noticia[idioma].titulo;
@@ -258,6 +273,7 @@ function crearTarjeta(noticia, opciones) {
     </article>`;
 }
 
+// Gestiona también los clics en botones generados dinámicamente.
 document.addEventListener("click", function (e) {
   if (e.target.classList.contains("boton-guardar")) {
     cambiarGuardado(e.target.dataset.id);
