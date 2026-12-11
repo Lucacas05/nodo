@@ -54,7 +54,7 @@
 
 Este documento recoge el proceso de diseño y la implementación de *nodo*, una revista digital de noticias breves sobre tecnología y grandes empresas tecnológicas. El caso práctico pide diseñar una plataforma web de publicaciones que combine la maquetación de una revista digital con funcionalidades interactivas de personalización de la lectura, marcadores y comentarios, y que funcione en escritorio, tablet y móvil.
 
-El objetivo de nodo es que cualquier persona pueda leer una noticia de tecnología en pocos minutos, con comodidad y sin ruido: titular claro, resumen corto, tiempo de lectura y nada de publicidad intrusiva. Sobre esa idea se han construido los requisitos obligatorios del enunciado (tres temas de color, tamaño de letra, barra de progreso, tiempo de lectura, guardados, filtro por etiquetas, índice automático y buscador con resaltado) y algunas funciones propias, como el cambio de idioma entre español e inglés o las noticias relacionadas. Los comentarios entre lectores, también citados en el enunciado, se han quedado fuera del prototipo porque exigen un servidor y cuentas de usuario, como se justifica en @sugerencias.
+El objetivo de nodo es que cualquier persona pueda leer una noticia de tecnología en pocos minutos, con comodidad y sin ruido: titular claro, resumen corto, tiempo de lectura y nada de publicidad intrusiva. Sobre esa idea se han construido los requisitos obligatorios del enunciado (tres temas de color, tamaño de letra, barra de progreso, tiempo de lectura, guardados, filtro por etiquetas, índice automático y buscador con resaltado) y algunas funciones propias, como el cambio de idioma entre español e inglés, las noticias relacionadas o los comentarios de los lectores. Los comentarios, también citados en el enunciado, se han implementado como locales: cada lector los escribe, lee y borra en su propio navegador, sin servidor ni cuentas, como se justifica en @sugerencias.
 
 Para llegar al diseño se ha seguido una metodología centrada en el usuario, cuyas fases dan estructura a esta memoria:
 
@@ -217,7 +217,7 @@ Se han definido tres perfiles de usuario: Elena y Marcos son propios del grupo y
   align(left)[_Que cualquier persona pueda leer una noticia de tecnología en pocos minutos, con comodidad y sin ruido, desde el móvil o el ordenador._],
 ))
 
-El público son personas interesadas en la actualidad tecnológica que buscan una lectura rápida, sencilla y accesible, en el móvil durante los trayectos y en el portátil en casa. La lectura se organiza en una sola columna: titular, resumen y tiempo de lectura, sin anuncios. Como límite consciente del alcance, los artículos guardados y las preferencias se conservan en el navegador del usuario, sin cuentas ni servidor, y por esa misma razón no hay comentarios de los lectores (@sugerencias).
+El público son personas interesadas en la actualidad tecnológica que buscan una lectura rápida, sencilla y accesible, en el móvil durante los trayectos y en el portátil en casa. La lectura se organiza en una sola columna: titular, resumen y tiempo de lectura, sin anuncios. Como límite consciente del alcance, los artículos guardados, las preferencias y los comentarios de los lectores se conservan en el navegador del usuario, sin cuentas ni servidor: los comentarios son locales, de modo que cada lector escribe, lee y borra los suyos en su propio dispositivo (@sugerencias).
 
 == Funcionalidades
 
@@ -239,6 +239,7 @@ La @tab-funcionalidades enumera las funcionalidades ordenadas por prioridad. Las
     [10], [Índice automático], [Índice generado con enlaces a cada noticia, por categorías y por meses (archivo).], [Marcos],
     [11], [Idioma ES / EN], [Cambia la interfaz y el contenido de la noticia entre español e inglés.], [Siobhán],
     [12], [Noticias relacionadas], [Al final de cada noticia, hasta tres noticias con la misma categoría o etiquetas.], [Elena, Marcos],
+    [13], [Comentarios locales], [Comentarios al final de cada noticia, con nombre opcional, guardados en el navegador y borrables por quien los escribe.], [Todas],
   ),
   caption: [Funcionalidades de nodo ordenadas por prioridad.],
 ) <tab-funcionalidades>
@@ -365,7 +366,7 @@ El prototipo está hecho solo con HTML, CSS y JavaScript, sin frameworks, para q
     [`src/explorar.html` · `script/explorar.js`], [Búsqueda, categorías, etiquetas y resultados con resaltado.],
     [`src/indice.html` · `script/indice.js`], [Índice automático por categoría y archivo por meses.],
     [`src/guardados.html` · `script/guardados.js`], [Noticias guardadas en este navegador.],
-    [`src/noticia.html` · `script/noticia.js`], [Plantilla de noticia, ajustes de lectura, barra de progreso y relacionadas.],
+    [`src/noticia.html` · `script/noticia.js`], [Plantilla de noticia, ajustes de lectura, barra de progreso, comentarios y relacionadas.],
     [`script/comun.js`], [Textos ES/EN, tema, tamaño, guardados, tiempo de lectura y tarjeta de noticia compartida.],
     [`script/datos.js`], [Categorías, etiquetas y noticias de ejemplo en los dos idiomas.],
     [`style/estilos.css`], [Estilos, variables de color de los tres temas y diseño adaptable.],
@@ -461,7 +462,9 @@ function moverProgreso() {
 }
 ```
 
-Cuando la noticia está guardada, junto al botón «#sym.checkmark Noticia guardada» aparece el enlace «Ver guardados #sym.arrow», pensado sobre todo para el móvil, donde esa sección está dentro del menú. Al final de cada noticia aparecen sus etiquetas, que llevan a Explorar ya filtrado, y hasta tres *noticias relacionadas*, elegidas por coincidencia de categoría y de etiquetas.
+Cuando la noticia está guardada, junto al botón «#sym.checkmark Noticia guardada» aparece el enlace «Ver guardados #sym.arrow», pensado sobre todo para el móvil, donde esa sección está dentro del menú. Al final de cada noticia aparecen sus etiquetas, que llevan a Explorar ya filtrado, una sección de *comentarios* y hasta tres *noticias relacionadas*, elegidas por coincidencia de categoría y de etiquetas.
+
+La sección de comentarios permite escribir un mensaje con un nombre opcional, o como «Anónimo» si se deja en blanco. Cada comentario muestra su autor y cuándo se escribió y se puede borrar con el botón «Borrar». Los mensajes se guardan en el navegador con `localStorage`, junto a los guardados y las preferencias, de modo que cada lector escribe, lee y gestiona los comentarios en su propio dispositivo.
 
 === Explorar
 
@@ -573,6 +576,7 @@ La accesibilidad se ha tenido en cuenta desde el diseño, sobre todo por el perf
 - *Navegación por teclado:* todos los controles son elementos `button` o `a` nativos y tienen un indicador de foco visible (`:focus-visible` con contorno de 2 px).
 - *Sin enlaces redundantes:* el logotipo lleva a la portada solo con el ratón (`aria-hidden` y `tabindex="-1"`), de forma que el teclado y los lectores de pantalla encuentran un único enlace a la portada, el de «Inicio», con un texto que describe su destino.
 - *Texto escalable:* tres tamaños de letra y unidades relativas a la variable `--letra`.
+- *Formularios con etiquetas y avisos accesibles:* el formulario de comentarios asocia una etiqueta a cada campo, avisa de los errores con `role="alert"` y con texto (no solo con color) y, al publicar o borrar un comentario, lleva el foco al mensaje nuevo o al encabezado de la sección para confirmar la acción.
 
 #figure(
   table(
@@ -749,14 +753,14 @@ Además del cuestionario, el grupo evaluador propuso cuatro mejoras a partir de 
 + *Hacer más visible la barra de progreso.* Su grosor y su posición en el borde hacen que pueda pasar desapercibida.
 + *Permitir comentar.* Al final de la noticia buscaron cómo dejar un comentario y solo encontraron las etiquetas y las noticias relacionadas.
 
-A partir de estas sugerencias se han hecho tres cambios en el prototipo y se ha decidido el alcance del cuarto punto:
+A partir de estas sugerencias se han hecho cuatro cambios en el prototipo:
 
 + *Etiquetas con acceso visible en Explorar.* Categorías y etiquetas forman ahora dos grupos rotulados con sus chips en la propia página, de modo que las etiquetas se descubren sin necesidad de abrir un resultado y se activan o se quitan con un clic. Además, los filtros activos indican su tipo —«Categoría: IA · quitar» y «Etiqueta: IA · quitar»—, con lo que ya no se confunde la categoría «IA» con la etiqueta «IA» (@fig-impl-explorar; `src/explorar.html` y `script/explorar.js`).
 + *Guardados más cerca en móvil.* Cuando la noticia está guardada, junto al botón «#sym.checkmark Noticia guardada» aparece el enlace «Ver guardados #sym.arrow», que lleva directamente a la sección de guardados y evita tener que abrir el menú en el móvil (`script/noticia.js`).
 + *Barra de progreso más visible.* La barra pasa de 4 a 6 px y se dibuja sobre una pista de fondo que ocupa todo el ancho de la pantalla, de modo que se percibe desde el inicio de la lectura, no solo cuando avanza (`style/estilos.css` y `script/noticia.js`).
-+ *Comentarios.* No se han implementado. Un sistema de comentarios necesita un servidor que almacene los mensajes y una forma de identificar a quien comenta, y nodo es un prototipo estático, hecho solo con HTML, CSS y JavaScript y que se abre directamente en el navegador, sin cuentas. La única alternativa sin servidor, guardar los comentarios en `localStorage`, daría a cada lector una lista privada que nadie más vería, lo que no responde a lo que buscaba el grupo evaluador, y recurrir a un servicio externo (por ejemplo, Disqus) añadiría una dependencia ajena al prototipo. Por eso los comentarios se mantienen como evolución futura junto a las cuentas de usuario (@conclusiones), dentro del límite de alcance ya declarado (@objetivo).
++ *Comentarios.* Se ha añadido una sección de comentarios al final de la noticia, debajo de las etiquetas y antes de las noticias relacionadas, dentro de la plantilla única. Cualquier persona puede escribir un mensaje con un nombre opcional, ver cuándo se publicó y borrarlo. Como nodo es un prototipo estático, hecho solo con HTML, CSS y JavaScript y que se abre directamente en el navegador, sin cuentas ni servidor, los comentarios se guardan en el navegador de cada lector con `localStorage`, junto a los guardados y las preferencias. Es la misma decisión de alcance que el resto del prototipo: un servicio externo (por ejemplo, Disqus) añadiría una dependencia ajena al prototipo y un sistema de comentarios compartido exigiría un servidor y cuentas de usuario. Así los comentarios quedan implementados como locales; su lectura compartida entre personas y dispositivos se plantea como evolución futura junto a las cuentas de usuario (@conclusiones), dentro del límite de alcance ya declarado (@objetivo).
 
-Los tres primeros cambios no alteran la estructura ni la navegación del sitio (@estructura): acortan recorridos y hacen más visible el estado, sin añadir pantallas nuevas.
+Los cuatro cambios se mantienen dentro de la estructura y la navegación del sitio (@estructura): acortan recorridos, hacen más visible el estado y añaden la sección de comentarios dentro de la plantilla única de noticia, sin añadir pantallas nuevas.
 
 = Conclusiones <conclusiones>
 
@@ -766,4 +770,4 @@ Las personas han guiado decisiones concretas. Elena explica el peso del resumen,
 
 Mantener una sola plantilla de noticia y una sola columna en todos los tamaños ha simplificado tanto el diseño como la implementación, y ha hecho que el sitio sea consistente entre dispositivos. Implementarlo con HTML, CSS y JavaScript sin frameworks ha permitido entender y controlar cada detalle, a cambio de escribir a mano algunas partes, como la traducción de la interfaz.
 
-Como limitaciones, los guardados y las preferencias se conservan solo en el navegador, sin sincronizar entre dispositivos, por lo que una noticia guardada en el móvil no aparece en el portátil. El boceto planteaba ese recorrido entre dispositivos para Elena, pero exigiría cuentas de usuario y un servidor, fuera del alcance del prototipo. Una evolución natural sería añadir cuentas de usuario para sincronizar guardados, comentarios en las noticias y recordar el punto exacto de lectura.
+Como limitaciones, los guardados, las preferencias y los comentarios se conservan solo en el navegador, sin sincronizar entre dispositivos ni compartir entre lectores, por lo que una noticia guardada o un comentario escrito en el móvil no aparece en el portátil. El boceto planteaba ese recorrido entre dispositivos para Elena, pero exigiría cuentas de usuario y un servidor, fuera del alcance del prototipo. Una evolución natural sería añadir cuentas de usuario para sincronizar guardados y comentarios, compartir los comentarios entre lectores y recordar el punto exacto de lectura.
