@@ -49,8 +49,6 @@ Los integrantes del grupo 13 declaramos que en el caso práctico _nodo: revista 
   caption: [Herramientas de IA utilizadas.],
 )
 
-#pendiente[añadir cualquier otra herramienta de IA que haya usado algún integrante (por ejemplo, para imágenes, textos de las noticias o traducciones) o borrar esta marca si no hay ninguna.]
-
 = Tareas en las que se ha usado
 
 == Implementación de la web
@@ -65,7 +63,7 @@ Se usó Claude para revisar la memoria frente al enunciado y detectar los aparta
 - el comentario de los resultados del cuestionario SUS, a partir de las respuestas de los evaluadores;
 - el apartado sobre el uso de inteligencia artificial.
 
-#pendiente[indicar si se usó la IA en otras partes de la memoria (por ejemplo, para darle formato en Typst o redactar otros apartados) o borrar esta marca si no.]
+También se utilizó Claude para resolver dudas sobre el formato de la memoria en Typst y como apoyo para crear las tablas.
 
 = Partes hechas sin IA
 
@@ -75,6 +73,14 @@ El análisis de los sitios similares, las personas, el objetivo, la lista de fun
 
 Todo lo generado con IA se ha revisado antes de incorporarlo. Sobre la primera versión de la web, el grupo hizo a mano varios cambios de interfaz y de experiencia de usuario para mejorar la accesibilidad y la experiencia de uso.
 
-#pendiente[enumerar los cambios principales hechos a mano sobre la web generada (por ejemplo, el interruptor para cambiar de idioma, la marca de guardado con check, el tamaño de los textos secundarios o la pestaña activa del menú) y cómo se adaptaron los textos de la memoria redactados con IA.]
+Lucas realizó cinco cambios manuales sobre la primera versión de la web, recogidos en el historial de commits:
+
+- Separó el botón de guardar del tiempo de lectura, aumentando el espacio entre ambos de 4 a 16 px para distinguir mejor la información de la acción (`399c7e0`).
+- Sustituyó el botón de idioma por un interruptor deslizante ES/EN que muestra el idioma activo y tiene una etiqueta accesible que indica a qué idioma cambia (`162d84f`).
+- Aumentó a 12 px los textos secundarios de las tarjetas, el tiempo de lectura, los metadatos de las noticias y el pie de página para facilitar su lectura (`565d3f0`).
+- Añadió una marca de verificación al texto de las noticias guardadas, tanto en español como en inglés, para reforzar la confirmación de la acción (`7127bd3`).
+- Suavizó la apariencia de la sección activa del menú, quitando el borde visible y el subrayado, y separó los subrayados del texto en los demás enlaces (`1637ca4`).
+
+El grupo también revisó y adaptó los textos de la memoria. Al pedir ayuda con el formato en Typst, la IA añadía en ocasiones textos innecesarios o mal redactados. Se eliminaron los textos que no hacían falta y se reescribieron las partes cuya redacción debía corregirse antes de incorporarlas a la memoria.
 
 El grupo asume la responsabilidad del contenido entregado, comprende el código y puede explicar cualquier parte del trabajo.
