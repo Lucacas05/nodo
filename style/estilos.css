@@ -642,6 +642,7 @@ mark {
 }
 
 .comentario {
+  position: relative;
   padding: 16px 0;
   border-bottom: 1px solid var(--linea);
 }
@@ -650,6 +651,8 @@ mark {
   font-size: 12px;
   color: var(--suave);
   margin: 0 0 6px;
+  /* Deja libre la esquina del botón de borrar. */
+  padding-right: 76px;
 }
 
 .comentario-cabecera strong {
@@ -664,9 +667,21 @@ mark {
   white-space: pre-line;
 }
 
+/* Borrar, discreto, en la esquina superior derecha del comentario. */
 .comentario .boton {
+  position: absolute;
+  top: 12px;
+  right: 0;
   font-size: 11px;
   padding: 4px 8px;
+  color: var(--suave);
+  border-color: var(--linea);
+}
+
+.comentario .boton:hover,
+.comentario .boton:focus-visible {
+  color: var(--texto);
+  border-color: var(--borde);
 }
 
 /* guardados vacio */
